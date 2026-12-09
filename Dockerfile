@@ -7,7 +7,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/ai-call-notes ./cmd/ai-call-notes \
  && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/fakeai ./cmd/fakeai
 
-FROM debian:bookworm-20251208-slim
+FROM debian:bookworm-20261123-slim
 # ffmpeg converts uploads, measures levels and mixes room recordings (see THIRD_PARTY_NOTICES).
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
