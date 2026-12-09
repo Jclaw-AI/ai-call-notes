@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-call-notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">◎</span>
+    <strong>ai-call-notes</strong>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="notes" data-i18n="tab.notes">ノート</button>
+    <button role="tab" data-tab="new" data-i18n="tab.new">録音・アップロード</button>
+    <button role="tab" data-tab="room" data-i18n="tab.room" hidden>通話ルーム</button>
+    <button role="tab" data-tab="ask" data-i18n="tab.ask">質問する</button>
+  </nav>
+  <select id="ui-lang" aria-label="Language">
+    <option value="ja">日本語</option>
+    <option value="en">English</option>
+  </select>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <!-- Notes -->
+  <section id="tab-notes" class="tab">
+    <div class="split">
+      <ul id="note-list" class="note-list" aria-live="polite"></ul>
+      <article id="note" class="note" hidden></article>
+      <p id="note-empty" class="empty" data-i18n="notes.empty">まだノートがありません。「録音・アップロード」から始めてください。</p>
+    </div>
+  </section>
+
+  <!-- New -->
+  <section id="tab-new" class="tab" hidden>
+    <div class="card">
+      <h2 data-i18n="new.upload">音声ファイルをアップロード</h2>
+      <p class="muted" data-i18n="new.uploadHint">m4a / mp3 / wav / webm / ogg など。会議や通話の録音を選んでください。</p>
+      <form id="upload-form">
+        <input type="file" id="upload-file" accept="audio/*,video/*" required>
+        <label><span data-i18n="new.language">ノートの言語</span>
+          <select id="upload-lang" class="lang-select"></select></label>
+        <button type="submit" class="primary" data-i18n="new.submit">ノートを作る</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2 data-i18n="new.record">ブラウザで録音</h2>
+      <p class="muted" data-i18n="new.recordHint">マイクで録音して、そのままノートにします。相手がいる場合は、録音することを必ず伝えて同意をもらってください。</p>
+      <div class="row">
+        <button id="rec-start" class="primary" data-i18n="new.recStart">録音開始</button>
+        <button id="rec-stop" data-i18n="new.recStop" disabled>停止してノートを作る</button>
+        <span id="rec-time" class="pill" hidden>● 00:00</span>
+      </div>
+    </div>
+    <p id="new-status" class="status" role="status"></p>
+  </section>
+
+  <!-- Room -->
+  <section id="tab-room" class="tab" hidden>
+    <div class="card" id="room-create">
+      <h2 data-i18n="room.title">2 人の通話を録音してノートにする</h2>
+      <p class="muted" data-i18n="room.hint">ルームを作って招待リンクを相手に送ります。2 人とも「録音に同意」したときだけ録音が始まり、どちらかが取り消すと止まります。ノートは参加者ごとに作られます。</p>
+      <form id="room-form" class="row">
+        <input id="room-title" data-i18n-placeholder="room.titlePh" placeholder="打ち合わせ名" maxlength="80">
+        <select id="room-lang" class="lang-select"></select>
+        <button class="primary" data-i18n="room.create">ルームを作る</button>
+      </form>
+    </div>
+    <div class="card" id="room-join" hidden>
+      <h2 id="room-name"></h2>
+      <p class="muted"><span data-i18n="room.invite">招待リンク</span>: <code id="room-link"></code> <button id="room-copy" class="small" data-i18n="room.copy">コピー</button></p>
+      <form id="join-form" class="row">
+        <input id="join-name" data-i18n-placeholder="room.namePh" placeholder="あなたの名前" maxlength="40" required>
+        <button class="primary" data-i18n="room.join">参加する（マイクを使います）</button>
+      </form>
+    </div>
+    <div class="card" id="room-live" hidden>
+      <h2 id="live-name"></h2>
+      <ul id="live-people" class="people"></ul>
+      <p id="live-state" class="state"></p>
+      <div class="row">
+        <button id="consent-yes" class="primary" data-i18n="room.consent">録音に同意する</button>
+        <button id="consent-no" data-i18n="room.withdraw" hidden>同意を取り消す（録音停止）</button>
+        <button id="room-leave" class="danger" data-i18n="room.leave">退出</button>
+      </div>
+      <p id="live-note"></p>
+    </div>
+  </section>
+
+  <!-- Ask -->
+  <section id="tab-ask" class="tab" hidden>
+    <div class="card">
+      <h2 data-i18n="ask.title">ノートに質問する</h2>
+      <p class="muted" data-i18n="ask.hint">あなたのノートの中だけから答えます。答えには出典が付きます。</p>
+      <form id="ask-form" class="row">
+        <input id="ask-q" data-i18n-placeholder="ask.ph" placeholder="例：先週決まった納期は？" maxlength="500" required>
+        <button class="primary" data-i18n="ask.submit">質問</button>
+      </form>
+    </div>
+    <div id="ask-answer" class="card" hidden></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-i18n="foot.text">セルフホスト型の AI 通話・会議ノート</span> ·
+  <a id="apirouter-link" href="https://apirouter.jp/register?aff=jclawai-ai-call-notes&amp;utm_source=github&amp;utm_medium=app&amp;utm_campaign=ai-call-notes" target="_blank" rel="noopener">Powered by APIRouter</a>
+</footer>
+
+<dialog id="login">
+  <form method="dialog" id="login-form">
+    <h2 data-i18n="login.title">アクセストークン</h2>
+    <p class="muted" data-i18n="login.hint">サーバーの ACCESS_TOKEN を入力してください。</p>
+    <input type="password" id="login-token" autocomplete="current-password" required>
+    <button class="primary" data-i18n="login.submit">続ける</button>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

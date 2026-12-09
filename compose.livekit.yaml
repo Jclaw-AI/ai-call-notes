@@ -1,0 +1,39 @@
+# Two-person call rooms with a local LiveKit server.
+#   docker compose -f compose.yaml -f compose.livekit.yaml up --build
+# 2 人通話ルーム用に LiveKit サーバーも起動します。
+#
+# The app shares LiveKit's network namespace so that the recorder bot reaches the media
+# ports at the same address as the browser (LIVEKIT_NODE_IP). For other devices on your
+# LAN, set LIVEKIT_NODE_IP to this machine's LAN address and LIVEKIT_PUBLIC_URL to
+# ws://<that address>:7880. Over the internet you need TLS (wss://) in front of LiveKit.
+services:
+  livekit:
+    image: livekit/livekit-server:v1.13.7
+    environment:
+      LIVEKIT_CONFIG: |
+        port: 7880
+        log_level: info
+        rtc:
+          tcp_port: 7881
+          port_range_start: 50000
+          port_range_end: 50100
+          use_external_ip: false
+          node_ip: ${LIVEKIT_NODE_IP:-127.0.0.1}
+        keys:
+          ${LIVEKIT_API_KEY:-devkey}: ${LIVEKIT_API_SECRET:?set LIVEKIT_API_SECRET (32+ characters) in .env}
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080" # the app's web page (shared network namespace)
+      - "7880:7880"
+      - "7881:7881"
+      - "50000-50100:50000-50100/udp"
+    restart: unless-stopped
+
+  app:
+    network_mode: "service:livekit"
+    ports: !reset []
+    depends_on: [livekit]
+    environment:
+      LIVEKIT_URL: ws://127.0.0.1:7880
+      LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-ws://localhost:7880}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-devkey}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}

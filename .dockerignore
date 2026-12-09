@@ -1,0 +1,7 @@
+.git
+.github
+.env
+data
+docs
+*.md
+!go.mod

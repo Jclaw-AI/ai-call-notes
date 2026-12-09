@@ -1,0 +1,22 @@
+# docker compose up                      → app on http://localhost:8080 (set API keys in .env)
+# docker compose -f compose.yaml -f compose.demo.yaml up → demo with a fake AI API (no keys)
+# docker compose -f compose.yaml -f compose.livekit.yaml up → with a local LiveKit server (two-person rooms)
+name: ai-call-notes
+
+services:
+  app:
+    build: .
+    image: ai-call-notes:0.1.0
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    volumes:
+      - notes-data:/data
+    restart: unless-stopped
+
+volumes:
+  notes-data:

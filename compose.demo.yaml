@@ -1,0 +1,21 @@
+# Demo without API keys: a fake OpenAI-compatible API returns a fixed sample
+# transcript and note, whatever the audio is.
+#   docker compose -f compose.yaml -f compose.demo.yaml up --build
+# API キーなしのデモ。音声の内容に関係なく、固定のサンプル文字起こしとノートが返ります。
+services:
+  app:
+    environment:
+      TRANSCRIBE_BASE_URL: http://fakeai:9090/v1
+      TRANSCRIBE_MODEL: fake-whisper
+      TRANSCRIBE_API_KEY: demo
+      LLM_BASE_URL: http://fakeai:9090/v1
+      LLM_MODEL: fake-llm
+      LLM_API_KEY: demo
+      PROVIDER_ALLOW_HTTP: "1"
+    depends_on: [fakeai]
+  fakeai:
+    build: .
+    image: ai-call-notes:0.1.0
+    entrypoint: ["/usr/local/bin/fakeai"]
+    healthcheck:
+      disable: true
