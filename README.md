@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/Jclaw-AI/ai-call-notes/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Jclaw-AI/ai-call-notes/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0A0D14&color=00D2FF"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-2E5BFF?style=for-the-badge&labelColor=0A0D14"></a>
-  <a href="https://apirouter.jp/register?aff=jclawai-ai-call-notes&utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes"><img alt="Powered by APIRouter" src="https://img.shields.io/badge/Powered_by-APIRouter-2E5BFF?style=for-the-badge&labelColor=0A0D14"></a>
+  <a href="https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes"><img alt="Powered by APIRouter" src="https://img.shields.io/badge/Powered_by-APIRouter-2E5BFF?style=for-the-badge&labelColor=0A0D14"></a>
   <a href="https://jclawai.net"><img alt="JClawAI" src="https://img.shields.io/badge/JClawAI-open_source-00D2FF?style=for-the-badge&labelColor=0A0D14"></a>
 </p>
 
@@ -22,7 +22,7 @@
 - **ノートだけから答える質問応答**：答えは自分のノートの抜粋だけを使い、出典 `[1]` `[2]` を付けます。関係する記録がなければ LLM に何も送らずに「見つからない」と返します。
 - **2 人の同意が前提の通話録音**：LiveKit の通話ルームでは、2 人とも「録音に同意」したときだけ録音が始まり、どちらかが取り消すか退出した時点で止まります。ノートは参加者それぞれに作られます。
 - **セルフホスト**：音声・ノートは自分のサーバーのディスクに保存されます（データベース不要、JSON ファイル）。`docker compose up` で起動します。
-- **API は差し替え可能**：LLM も文字起こしも OpenAI 互換 API ならどこでも使えます。LLM の既定は [APIRouter](https://apirouter.jp/register?aff=jclawai-ai-call-notes&utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes)（Powered by APIRouter）です。
+- **API は差し替え可能**：LLM も文字起こしも OpenAI 互換 API ならどこでも使えます。LLM の既定は [APIRouter](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes)（Powered by APIRouter）です。
 
 ある通話アプリで使っていた仕組みを、単体で動くように切り出したものです。
 
@@ -50,7 +50,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-**ASR（文字起こし）の端点はご自身で設定してください（OpenAI など）。** APIRouter には文字起こしモデルがないため、`TRANSCRIBE_BASE_URL` に既定値はありません（`.env.example` では OpenAI を例にしています）。LLM は既定で APIRouter を使います。キーは [APIRouter](https://apirouter.jp/register?aff=jclawai-ai-call-notes&utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes) で取得できます。
+**ASR（文字起こし）の端点はご自身で設定してください（OpenAI など）。** APIRouter には文字起こしモデルがないため、`TRANSCRIBE_BASE_URL` に既定値はありません（`.env.example` では OpenAI を例にしています）。LLM は既定で APIRouter を使います。キーは [APIRouter](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes) で取得できます。
 
 ### 3. 2 人の通話ルーム（任意）
 
@@ -124,4 +124,4 @@ Issue や Pull Request を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) �
   </picture>
 </a>
 
-日本の AI ビルダーのための、オープンソースとコミュニティ。 Powered by [APIRouter](https://apirouter.jp/register?aff=jclawai-ai-call-notes&utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes).
+日本の AI ビルダーのための、オープンソースとコミュニティ。 Powered by [APIRouter](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes).
