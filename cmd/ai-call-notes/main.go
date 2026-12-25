@@ -27,7 +27,7 @@ const (
 	defaultLLMBaseURL = "https://apirouter.jp/v1"
 	defaultLLMModel   = "claude-haiku-5-5"
 	defaultASRModel   = "whisper-1"
-	apirouterSignup   = "https://apirouter.jp/register?aff=jclawai-ai-call-notes&utm_source=github&utm_medium=app&utm_campaign=ai-call-notes"
+	apirouterSignup   = "https://apirouter.jp/register?utm_source=github&utm_medium=app&utm_campaign=ai-call-notes"
 )
 
 func env(key, fallback string) string {

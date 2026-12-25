@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### 変更 / Changed
+- アプリと README の APIRouter へのリンクから紹介用パラメータ（`aff`）を削除 / Removed the referral parameter (`aff`) from APIRouter links in the app and README
+
 ## [0.1.0] - 2026-12-09
 
 ### 追加 / Added

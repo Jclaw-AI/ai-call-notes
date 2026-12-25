@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/Jclaw-AI/ai-call-notes/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Jclaw-AI/ai-call-notes/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0A0D14&color=00D2FF"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-2E5BFF?style=for-the-badge&labelColor=0A0D14"></a>
-  <a href="https://apirouter.jp/register?aff=jclawai-ai-call-notes&utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes"><img alt="Powered by APIRouter" src="https://img.shields.io/badge/Powered_by-APIRouter-2E5BFF?style=for-the-badge&labelColor=0A0D14"></a>
+  <a href="https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes"><img alt="Powered by APIRouter" src="https://img.shields.io/badge/Powered_by-APIRouter-2E5BFF?style=for-the-badge&labelColor=0A0D14"></a>
   <a href="https://jclawai.net"><img alt="JClawAI" src="https://img.shields.io/badge/JClawAI-open_source-00D2FF?style=for-the-badge&labelColor=0A0D14"></a>
 </p>
 
@@ -22,7 +22,7 @@ Feed it a recording of a call or meeting and it pulls out **decisions, to-dos, a
 - **Answers only from your notes**: answers use excerpts of your notes only and cite them as `[1]`, `[2]`. If nothing relevant exists, nothing is sent to the LLM.
 - **Recording requires both people's consent**: in a LiveKit call room, recording starts only after both participants agree, and stops as soon as either withdraws or leaves. Each participant gets their own note.
 - **Runs on your own server**: audio and notes stay on your server's disk (no database, plain JSON files). Start it with `docker compose up`.
-- **Bring your own API**: any OpenAI-compatible API works for both the LLM and transcription. The LLM defaults to [APIRouter](https://apirouter.jp/register?aff=jclawai-ai-call-notes&utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes) (Powered by APIRouter).
+- **Bring your own API**: any OpenAI-compatible API works for both the LLM and transcription. The LLM defaults to [APIRouter](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes) (Powered by APIRouter).
 
 It is extracted from the note pipeline of a calling app and made to run on its own.
 
@@ -50,7 +50,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-**Configure the ASR (transcription) endpoint yourself (OpenAI or another compatible service).** APIRouter has no transcription models, so `TRANSCRIBE_BASE_URL` has no default (`.env.example` uses OpenAI as an example). The LLM defaults to APIRouter; get a key at [APIRouter](https://apirouter.jp/register?aff=jclawai-ai-call-notes&utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes).
+**Configure the ASR (transcription) endpoint yourself (OpenAI or another compatible service).** APIRouter has no transcription models, so `TRANSCRIBE_BASE_URL` has no default (`.env.example` uses OpenAI as an example). The LLM defaults to APIRouter; get a key at [APIRouter](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes).
 
 ### 3. Two-person call rooms (optional)
 
@@ -124,4 +124,4 @@ For questions and discussion, join the [JClawAI community](https://jclawai.net).
   </picture>
 </a>
 
-Open source and community for AI builders in Japan. Powered by [APIRouter](https://apirouter.jp/register?aff=jclawai-ai-call-notes&utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes).
+Open source and community for AI builders in Japan. Powered by [APIRouter](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=ai-call-notes).
